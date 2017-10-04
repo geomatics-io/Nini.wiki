@@ -7,7 +7,7 @@ Side note: you pronounce Nini like the word "ninny", which means "a simpleton".
 
 The Nini library borrows from the ideas of other programming projects. Essentially it is a abstraction layer over multiple types of configuration data. Look at the diagram below. You can see that Nini is simply a thin API that abstracts the access of multiple configuration files. If you have your own proprietary configuration file you can write your own "driver" that implements the IConfigSource interface. Nini already has support for several configuration file types, and it will be adding more as time goes on.
 
-![Nini Architecture Diagram](/images/nini-diagram.png)
+![Nini Architecture Diagram](images/nini-diagram.png)
 
 # Configuration Article and Project Links
 
