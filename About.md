@@ -9,7 +9,7 @@ The Nini library borrows from the ideas of other programming projects. Essential
 
 ![Nini Architecture Diagram](images/nini-diagram.png)
 
-<p align="center"> ![Nini Architecture Diagram](images/nini-diagram.png)</p>
+<span style="display:block;text-align:center">![Nini Architecture Diagram](images/nini-diagram.png)</span>
 
 # Configuration Article and Project Links
 
