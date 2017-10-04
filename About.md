@@ -9,8 +9,6 @@ The Nini library borrows from the ideas of other programming projects. Essential
 
 ![Nini Architecture Diagram](images/nini-diagram.png)
 
-<span style="display:block;text-align:center">![Nini Architecture Diagram](images/nini-diagram.png)</span>
-
 # Configuration Article and Project Links
 
 Before I started working on Nini I performed an extensive search looking for a library that has the same functionality that I now have implemented in Nini. To save you the time looking for these yourself I've included all those that I found here. I learned a few things from them and maybe you can do the same.
