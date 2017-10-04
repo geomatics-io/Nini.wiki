@@ -55,7 +55,7 @@ Dim columns As Integer = source.Configs("Logging").GetInt("MessageColumns")
 Dim fileSize As Long = source.Configs("Logging").GetLong("MaxFileSize")
 ```
 
-Okay, that example threw a few things at you. First, we include Nini's configuration namespace to the imaginary app with using Nini.Config. Next we load up the INI file with the IniConfigSource class. In Nini, each configuration file type has it's own "Source" class. This class knows how to load and save the file. Each of these classes implements the IConfigSource interface so that you abstractly work with multiple configuration types more easily. When a file is loaded all sections (in this case the [Logging] section) are converted to the interface IConfig and added to a collection on the Source class. The IConfig class provides very fast access to retrieve, add, or remove configuration keys (like "File Name" in the above INI file). The methods of the IConfig class include Get, GetString, GetInt, GetFloat, GetDouble, and GetLong methods. All of the methods prefixed with "Get" are overloaded to provide more data. The next couple sections describe how to use these overloads.
+Okay, that example threw a few things at you. First, we include Nini's configuration namespace to the imaginary app with using Nini.Config. Next we load up the INI file with the `IniConfigSource` class. In Nini, each configuration file type has it's own "Source" class. This class knows how to load and save the file. Each of these classes implements the IConfigSource interface so that you abstractly work with multiple configuration types more easily. When a file is loaded all sections (in this case the [Logging] section) are converted to the interface `IConfig` and added to a collection on the Source class. The IConfig class provides very fast access to retrieve, add, or remove configuration keys (like "File Name" in the above INI file). The methods of the `IConfig` class include `Get`, `GetString`, `GetInt`, `GetFloat`, `GetDouble`, and `GetLong` methods. All of the methods prefixed with "Get" are overloaded to provide more data. The next couple sections describe how to use these overloads.
 
 ## Default Values
 
@@ -83,7 +83,7 @@ Dim smallNumber As Integer = config.GetInt("Not Present", 50)
 
 ## 2.3 Setting, Saving, and Removing Keys
 
-It is also possible to set and save new values into the configuration file. Calling the Set method will change an existing value or if it does not exist add it. Here is an example:
+It is also possible to set and save new values into the configuration file. Calling the `Set` method will change an existing value or if it does not exist add it. Here is an example:
 
 ```c#
 config.Set("File Name", "MyNewFile.log");
@@ -93,7 +93,7 @@ config.Remove("File Name");
 source.Save();
 ```
 
-It is necessary to call the Save method to save a file, h0wever, you can also set the AutoSave property on an IConfigSource and that will automatically save the file each time the Set method is called. If you want to save a document to a different path or a different object then the IniConfigSource, XmlConfigSource, and DotNetConfigSource classes all save overloaded Save methods that allow you to save to either a new path or a TextWriter:
+It is necessary to call the `Save` method to save a file, h0wever, you can also set the `AutoSave` property on an `IConfigSource` and that will automatically save the file each time the Set method is called. If you want to save a document to a different path or a different object then the `IniConfigSource`, `XmlConfigSource`, and `DotNetConfigSource` classes all save overloaded `Save` methods that allow you to save to either a new path or a TextWriter:
 
 Here is an example in C#:
 
@@ -121,7 +121,7 @@ source.Save("some/new/path.ini") ' Save to new path
 
 ## Adding and Removing Configs
 
-On occassion you will want to add and remove IConfigs yourself. Nini has a simple means to accomplish both of these actions. Here is an example where I create a new config and then immediately remove it.
+On occassion you will want to add and remove `IConfigs` yourself. Nini has a simple means to accomplish both of these actions. Here is an example where I create a new config and then immediately remove it.
 
 Here is an example in C#:
 
@@ -159,7 +159,7 @@ Logging = ${RootPath}\MyApp.log
 WebPage = ${RootPath}\index.html
 ```
 
-This can save you a lot of trouble concatenating them yourself and make your code a lot cleaner. If you want to grab a value from a different section you can do the same above but add the section name followed by a bar ("|") like so: ${section|key}. When you are ready to perform the replacement call ExpandKeyValues (Note: This used to be called ReplaceKeyValues)
+This can save you a lot of trouble concatenating them yourself and make your code a lot cleaner. If you want to grab a value from a different section you can do the same above but add the section name followed by a bar ("|") like so: `${section|key}`. When you are ready to perform the replacement call `ExpandKeyValues` (Note: This used to be called `ReplaceKeyValues`)
 
 Here is an example in C#:
 
@@ -175,7 +175,7 @@ Dim source As New IConfigSource("MyApp.ini")
 source.ExpandKeyValues()
 ```
 
-When you call ExpandKeyValues it changes all of the keys in your configuration file all at once. This makes the code execution faster because it does not need to replace the key values on every Get/GetString/GetInt/etc call. However, this means that if you were to save the configuration file with the that it would overwrite your previous values with the expand values. If you do not want this to happen then you can use the GetExpanded method.
+When you call `ExpandKeyValues` it changes all of the keys in your configuration file all at once. This makes the code execution faster because it does not need to replace the key values on every Get/GetString/GetInt/etc call. However, this means that if you were to save the configuration file with the that it would overwrite your previous values with the expand values. If you do not want this to happen then you can use the `GetExpanded` method.
 
 ```c#
 // This sets logging to "C:\Program Files\My Program\MyApp.log"
